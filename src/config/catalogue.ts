@@ -306,7 +306,6 @@ export const CATALOGUE: CatalogueCategory[] = [
                   { name: "Mesquite", hex: "#7c5942", woodgrain: true, image: "/vinyl-swatch-mesquite.png" },
                   { name: "Coastal Cedar", hex: "#a9875f", woodgrain: true, image: "/vinyl-swatch-coastal-cedar.png" },
                   { name: "Cypress", hex: "#9a6a33", woodgrain: true, image: "/vinyl-swatch-cypress.png" },
-                  { name: "Dark Walnut", hex: "#4a362a", woodgrain: true, image: "/vinyl-swatch-dark-walnut.png" },
                   { name: "Dark Sequoia", hex: "#3a2a25", woodgrain: true, image: "/vinyl-swatch-dark-sequoia.png" },
                 ],
               },
@@ -365,9 +364,6 @@ export const CATALOGUE: CatalogueCategory[] = [
                 finish: "Smooth solids",
                 swatches: [
                   { name: "White", hex: "#f4f3ef", image: "/vinyl-swatch-white.png" },
-                  { name: "Sand", hex: "#ddd0b6", image: "/vinyl-swatch-sand.png" },
-                  { name: "Clay", hex: "#a98d6e", image: "/vinyl-swatch-clay.png" },
-                  { name: "Gray", hex: "#9b948b", image: "/vinyl-swatch-gray.png" },
                 ],
               },
             ],
@@ -421,23 +417,10 @@ export const CATALOGUE: CatalogueCategory[] = [
             fenceHeight: "5' or 6'",
             palette: [
               {
-                tier: "Premium",
-                finish: "Textured woodgrain",
-                swatches: [
-                  { name: "Weathered Blend", hex: "#6e5d4e", woodgrain: true, image: "/vinyl-swatch-weathered-blend.png" },
-                  { name: "Sierra Blend", hex: "#8a4b33", woodgrain: true, image: "/vinyl-swatch-sierra-blend.png" },
-                  { name: "Brazilian Blend", hex: "#4b3226", woodgrain: true, image: "/vinyl-swatch-brazilian-blend.png" },
-                  { name: "Arctic Blend", hex: "#3c3e41", woodgrain: true, image: "/vinyl-swatch-arctic-blend.png" },
-                ],
-              },
-              {
                 tier: "Standard",
                 finish: "Smooth solids",
                 swatches: [
                   { name: "White", hex: "#f4f3ef", image: "/vinyl-swatch-white.png" },
-                  { name: "Sand", hex: "#ddd0b6", image: "/vinyl-swatch-sand.png" },
-                  { name: "Clay", hex: "#a98d6e", image: "/vinyl-swatch-clay.png" },
-                  { name: "Gray", hex: "#9b948b", image: "/vinyl-swatch-gray.png" },
                 ],
               },
             ],
@@ -546,21 +529,10 @@ export const CATALOGUE: CatalogueCategory[] = [
             note: '*Picket: 7/8" × 3". Premium: 4\', 5\', 6\'; Standard: 4\' only.',
             palette: [
               {
-                tier: "Premium",
-                finish: "Textured woodgrain",
-                swatches: [
-                  { name: "Weathered Blend", hex: "#6e5d4e", woodgrain: true, image: "/vinyl-swatch-weathered-blend.png" },
-                  { name: "Sierra Blend", hex: "#8a4b33", woodgrain: true, image: "/vinyl-swatch-sierra-blend.png" },
-                  { name: "Brazilian Blend", hex: "#4b3226", woodgrain: true, image: "/vinyl-swatch-brazilian-blend.png" },
-                  { name: "Arctic Blend", hex: "#3c3e41", woodgrain: true, image: "/vinyl-swatch-arctic-blend.png" },
-                ],
-              },
-              {
                 tier: "Standard",
                 finish: "Smooth solids",
                 swatches: [
                   { name: "White", hex: "#f4f3ef", image: "/vinyl-swatch-white.png" },
-                  { name: "Sand", hex: "#ddd0b6", image: "/vinyl-swatch-sand.png" },
                 ],
               },
             ],
@@ -580,9 +552,6 @@ export const CATALOGUE: CatalogueCategory[] = [
                 finish: "Smooth solids",
                 swatches: [
                   { name: "White", hex: "#f4f3ef", image: "/vinyl-swatch-white.png" },
-                  { name: "Sand", hex: "#ddd0b6", image: "/vinyl-swatch-sand.png" },
-                  { name: "Clay", hex: "#a98d6e", image: "/vinyl-swatch-clay.png" },
-                  { name: "Gray", hex: "#9b948b", image: "/vinyl-swatch-gray.png" },
                 ],
               },
             ],
@@ -613,8 +582,6 @@ export const CATALOGUE: CatalogueCategory[] = [
                 finish: "Smooth solids",
                 swatches: [
                   { name: "White", hex: "#f4f3ef", image: "/vinyl-swatch-white.png" },
-                  { name: "Sand", hex: "#ddd0b6", image: "/vinyl-swatch-sand.png" },
-                  { name: "Clay", hex: "#a98d6e", image: "/vinyl-swatch-clay.png" },
                 ],
               },
             ],
@@ -688,7 +655,6 @@ export const CATALOGUE: CatalogueCategory[] = [
                 finish: "Smooth solids",
                 swatches: [
                   { name: "White", hex: "#f4f3ef", image: "/vinyl-swatch-white.png" },
-                  { name: "Sand", hex: "#ddd0b6", image: "/vinyl-swatch-sand.png" },
                 ],
               },
             ],
