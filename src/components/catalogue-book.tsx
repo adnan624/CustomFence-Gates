@@ -72,6 +72,8 @@ export function CatalogueBook() {
   useEffect(() => {
     let cancelled = false;
     let instance: import("page-flip").PageFlip | null = null;
+    let tocEl: HTMLElement | null = null;
+    let onTocClick: ((e: MouseEvent) => void) | null = null;
     setTotal(0);
 
     (async () => {
@@ -96,10 +98,28 @@ export function CatalogueBook() {
       instance.on("flip", (e) => setPage(e.data));
       setTotal(instance.getPageCount());
       flipRef.current = instance;
+
+      // Make the Contents entries jump to their chapter. Capture phase +
+      // stopImmediatePropagation so page-flip's own click-to-turn doesn't fire.
+      tocEl = el;
+      onTocClick = (ev: MouseEvent) => {
+        const target = (ev.target as HTMLElement | null)?.closest?.(
+          "[data-flip-to]",
+        );
+        if (!target) return;
+        const idx = Number(target.getAttribute("data-flip-to"));
+        if (!Number.isNaN(idx)) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          instance?.turnToPage(idx);
+        }
+      };
+      el.addEventListener("click", onTocClick, true);
     })();
 
     return () => {
       cancelled = true;
+      if (tocEl && onTocClick) tocEl.removeEventListener("click", onTocClick, true);
       try {
         instance?.destroy();
       } catch {
@@ -263,45 +283,18 @@ function buildBookPages(): { pages: ReactNode[]; chapters: string[] } {
     "The Catalogue",
   );
 
-  // Contents
-  push(
-    <div key="toc" className="cf-page" data-density="soft">
-      <div className="relative flex h-full flex-col p-7">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--color-gold)]">
-          Contents
-        </p>
-        <h3 className="font-[family-name:var(--font-display)] mt-2 text-2xl font-semibold tracking-tight text-[var(--color-ink)]">
-          The collections
-        </h3>
-        <ol className="mt-5 space-y-3.5">
-          {CATALOGUE.map((c, i) => (
-            <li key={c.slug} className="flex items-center gap-3">
-              <span className="font-[family-name:var(--font-impact)] w-8 text-lg leading-none text-[var(--color-gold)]">
-                {pad(i + 1)}
-              </span>
-              <span className="h-px w-4 shrink-0 bg-[var(--color-gold)]/60" aria-hidden />
-              <div className="min-w-0 flex-1">
-                <p className="font-[family-name:var(--font-display)] truncate text-[13px] font-semibold text-[var(--color-ink)]">
-                  {titleFor(c.slug)}
-                </p>
-                <p className="truncate text-[9px] uppercase tracking-[0.12em] text-[var(--color-muted)]">
-                  {/* {c.eyebrow} */}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        {pageFooter("Contents")}
-      </div>
-    </div>,
-    "Contents",
-  );
+  // Contents is built last (so it knows each chapter's page index) and spliced
+  // in at index 1. Record each collection's chapter-opener page index, which is
+  // its position among the chapter pages shifted by +1 for the Contents page
+  // that gets inserted ahead of them.
+  const openerIndex: number[] = [];
 
   // Chapters
   CATALOGUE.forEach((collection: CatalogueCategory, ci) => {
     const title = titleFor(collection.slug);
     const featuredTag = collection.styles.find((s) => s.tag)?.tag;
 
+    openerIndex[ci] = pages.length + 1;
     // Chapter opener (hero)
     push(
       <div key={`${collection.slug}-divider`} className="cf-page cf-dark" data-density="soft">
@@ -732,9 +725,9 @@ function buildBookPages(): { pages: ReactNode[]; chapters: string[] } {
       });
     });
 
-    // Finishes & specifications (combined) — skipped for vinyl, whose per-profile
-    // pages already show the full colour palettes.
-    if (collection.slug !== "vinyl-fences")
+    // Finishes & specifications (combined) — skipped for vinyl and aluminum,
+    // whose per-style pages already show the full colour / spec details.
+    if (collection.slug !== "vinyl-fences" && collection.slug !== "aluminum-fences")
     push(
       <div key={`${collection.slug}-specs`} className="cf-page" data-density="soft">
         <div className="relative flex h-full flex-col p-7">
@@ -878,6 +871,57 @@ function buildBookPages(): { pages: ReactNode[]; chapters: string[] } {
     </div>,
     "Enquire",
   );
+
+  // Contents (clickable) — spliced in right after the cover.
+  const toc = (
+    <div key="toc" className="cf-page" data-density="soft">
+      <div className="relative flex h-full flex-col p-7">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--color-gold)]">
+          Contents
+        </p>
+        <h3 className="font-[family-name:var(--font-display)] mt-2 text-2xl font-semibold tracking-tight text-[var(--color-ink)]">
+          The collections
+        </h3>
+        <ol className="mt-5 space-y-3.5">
+          {CATALOGUE.map((c, i) => (
+            <li key={c.slug}>
+              <button
+                type="button"
+                data-flip-to={openerIndex[i]}
+                className="flex w-full items-center gap-3 rounded-md px-1 py-1 text-left transition hover:bg-[var(--color-gold)]/10 [&_*]:pointer-events-none"
+              >
+                <span className="font-[family-name:var(--font-impact)] w-8 text-lg leading-none text-[var(--color-gold)]">
+                  {pad(i + 1)}
+                </span>
+                <span className="h-px w-4 shrink-0 bg-[var(--color-gold)]/60" aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className="font-[family-name:var(--font-display)] block truncate text-[13px] font-semibold text-[var(--color-ink)]">
+                    {titleFor(c.slug)}
+                  </span>
+                </span>
+                <svg
+                  className="h-3 w-3 shrink-0 text-[var(--color-gold)]"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  aria-hidden
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 4l6 6-6 6" />
+                </svg>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-[8px] italic text-[var(--color-muted)]">
+          Tap a collection to jump to its chapter.
+        </p>
+        {pageFooter("Contents")}
+      </div>
+    </div>
+  );
+  pages.splice(1, 0, toc);
+  chapters.splice(1, 0, "Contents");
 
   return { pages, chapters };
 }
