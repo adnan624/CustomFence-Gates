@@ -355,6 +355,175 @@ function buildBookPages(): { pages: ReactNode[]; chapters: string[] } {
 
     // Styles
     collection.styles.forEach((style, si) => {
+      // Aluminum spec-sheet layout: left = image + colour + panel sizes;
+      // right = rail profile, post caps, ornaments, selection notes.
+      if (style.aluminumSpec) {
+        const a = style.aluminumSpec;
+        push(
+          <div key={`${collection.slug}-style-${si}`} className="cf-page" data-density="soft">
+            <div className="relative flex h-full flex-col p-6">
+              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[var(--color-gold)]">
+                {collection.eyebrow}
+              </p>
+              <h3 className="font-[family-name:var(--font-display)] mt-1 text-base font-semibold leading-tight tracking-tight text-[var(--color-ink)]">
+                {style.name}
+              </h3>
+              <div className="mt-3 flex min-h-0 flex-1 gap-4">
+                {/* LEFT: image, rail profile, post caps, ornaments, selection notes */}
+                <div className="flex w-[57%] shrink-0 flex-col gap-2 overflow-hidden">
+                  <div
+                    className="h-24 w-full shrink-0"
+                    style={{
+                      backgroundImage: `url("${a.image}")`,
+                      backgroundSize: "contain",
+                      backgroundPosition: "center",
+                      backgroundRepeat: "no-repeat",
+                    }}
+                    role="img"
+                    aria-label={`${style.name} fence illustration`}
+                  />
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      Rail profile &amp; posts
+                    </p>
+                    <ul className="mt-1 space-y-0.5">
+                      {a.railProfile.lines.map((l) => (
+                        <li key={l} className="text-[7px] leading-tight text-[var(--color-ink)]">
+                          • {l}
+                        </li>
+                      ))}
+                    </ul>
+                    {a.railProfile.profiles && a.railProfile.profiles.length > 0 ? (
+                      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+                        {a.railProfile.profiles.map((pf) => (
+                          <div key={pf.label} className="flex flex-col items-center gap-0.5">
+                            <span
+                              className="h-7 w-12"
+                              style={{
+                                backgroundImage: `url("${pf.image}")`,
+                                backgroundSize: "contain",
+                                backgroundPosition: "center",
+                                backgroundRepeat: "no-repeat",
+                              }}
+                              aria-hidden
+                            />
+                            <span className="text-[6px] font-semibold text-[var(--color-ink)]">
+                              {pf.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                  <div>
+                    <p className="flex items-baseline justify-between text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      Post cap options
+                      <span className="text-[6.5px] normal-case tracking-normal text-[var(--color-muted)]">
+                        Post size: {a.postCaps.postSize}
+                      </span>
+                    </p>
+                    <div className="mt-1 flex gap-3">
+                      {a.postCaps.caps.map((c) => (
+                        <div key={c.name} className="flex flex-col items-center gap-0.5">
+                          <span
+                            className="h-8 w-11"
+                            style={{
+                              backgroundImage: `url("${c.image}")`,
+                              backgroundSize: "contain",
+                              backgroundPosition: "center bottom",
+                              backgroundRepeat: "no-repeat",
+                            }}
+                            role="img"
+                            aria-label={c.name}
+                          />
+                          <span className="text-[7px] text-[var(--color-muted)]">{c.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      Ornaments / puppy pickets
+                    </p>
+                    <p className="text-[6.5px] italic text-[var(--color-muted)]">
+                      {a.ornaments.note}
+                    </p>
+                    <div className="mt-1 flex gap-3">
+                      {a.ornaments.items.map((o) => (
+                        <div key={o.name} className="flex flex-col items-center gap-0.5">
+                          <span
+                            className="h-7 w-11"
+                            style={{
+                              backgroundImage: `url("${o.image}")`,
+                              backgroundSize: "contain",
+                              backgroundPosition: "center",
+                              backgroundRepeat: "no-repeat",
+                            }}
+                            role="img"
+                            aria-label={o.name}
+                          />
+                          <span className="text-[7px] text-[var(--color-muted)]">{o.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                {/* RIGHT: colour palette, panel sizes, selection notes */}
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[var(--color-gold)]">
+                    Colour palette
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1.5">
+                    {a.colorPalette.map((c) => (
+                      <div key={c.name} className="flex flex-col items-center gap-1">
+                        <span
+                          className="h-7 w-9 rounded-[3px] ring-1 ring-black/15"
+                          style={{ backgroundColor: c.hex }}
+                          aria-hidden
+                        />
+                        <span className="text-[7px] font-medium text-[var(--color-muted)]">
+                          {c.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                    Panel size / grade
+                  </p>
+                  <p className="text-[6.5px] uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                    Height × width, ft
+                  </p>
+                  <dl className="mt-1.5 flex flex-col gap-1.5">
+                    {a.panelSizes.map((pz, i) => (
+                      <div key={i} className="border-b border-[var(--color-border)] pb-1.5">
+                        <dt className="flex items-baseline justify-between gap-2">
+                          <span className="text-[9px] font-semibold text-[var(--color-ink)]">
+                            {pz.grade}
+                          </span>
+                          <span className="text-[9px] font-bold text-[var(--color-ink)]">
+                            {pz.size}
+                          </span>
+                        </dt>
+                        <dd className="text-[7px] text-[var(--color-muted)]">{pz.config}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-4 text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                    Selection notes
+                  </p>
+                  <p className="mt-1 text-[7.5px] leading-snug text-[var(--color-muted)]">
+                    {a.selectionNotes}
+                  </p>
+                </div>
+              </div>
+              {pageFooter(collection.eyebrow)}
+            </div>
+          </div>,
+          collection.eyebrow,
+        );
+        return;
+      }
+
       push(
         <div key={`${collection.slug}-style-${si}`} className="cf-page" data-density="soft">
           <div className="relative flex h-full flex-col p-7">

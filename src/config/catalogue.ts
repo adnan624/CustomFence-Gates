@@ -38,6 +38,22 @@ export type FenceProfile = {
   palette: PaletteTier[];
 };
 
+/**
+ * Full-page spec sheet for an aluminum style (left: image + colour + panel sizes,
+ * right: rail profile, post caps, ornaments, selection notes).
+ */
+export type AluminumSpec = {
+  /** Fence design illustration (left side). */
+  image: string;
+  colorPalette: { name: string; hex: string }[];
+  /** Panel size / grade rows. */
+  panelSizes: { grade: string; size: string; config: string }[];
+  railProfile: { lines: string[]; profiles?: { image: string; label: string }[] };
+  postCaps: { postSize: string; caps: { name: string; image: string }[] };
+  ornaments: { note: string; items: { name: string; image: string }[] };
+  selectionNotes: string;
+};
+
 export type CatalogueStyle = {
   name: string;
   blurb?: string;
@@ -50,6 +66,8 @@ export type CatalogueStyle = {
   samples?: { label: string; items: MaterialItem[] };
   /** Optional named profiles, each shown as its own showcase page. */
   profiles?: FenceProfile[];
+  /** Optional full-page aluminum spec sheet. */
+  aluminumSpec?: AluminumSpec;
 };
 
 export type CatalogueImage = { src: string; alt: string };
@@ -803,25 +821,80 @@ export const CATALOGUE: CatalogueCategory[] = [
     ],
     styles: [
       {
-        name: "Classic Aluminium Fence",
-        blurb:
-          "Slim flush-top pickets, powder-coated and rackable to follow a sloping yard cleanly.",
-        image: {
-          src: "/aluminum-classic.jpg",
-          alt: "Black aluminium fence with flush-top pickets beside a landscaped lawn",
+        name: "Flat top / alternating spear | Screwless",
+        aluminumSpec: {
+          image: "/alum-fence-01.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Standard", size: "4 × 6; 5 × 6", config: "3 rail / standard bottom" },
+            { grade: "Standard", size: "4.5 × 6", config: "3 rail / flush bottom" },
+          ],
+          railProfile: {
+            lines: ["Rail: 1 × 1 in", "Picket: 5/8 in", "Post: 2 in"],
+            profiles: [{ image: "/alum-rail-std.png", label: "Standard / Select" }],
+          },
+          postCaps: {
+            postSize: "2 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: {
+            note: "Standard panels; confirm kit fit.",
+            items: [
+              { name: "Scrolls", image: "/alum-orn-scrolls.png" },
+              { name: "Circles", image: "/alum-orn-circles.png" },
+              { name: "Puppy kit", image: "/alum-orn-puppy.png" },
+            ],
+          },
+          selectionNotes: "4.5 ft flush-bottom: confirm before ordering.",
         },
-        specs: ["Flush-top pickets", "Rackable for slopes", "Powder-coated"],
-        tag: "Pool-code ready",
       },
       {
-        name: "Spear Top Aluminium Fence",
-        blurb:
-          "Pointed spear-top pickets with decorative finials — the elegance of wrought iron, with none of the rust.",
-        image: {
-          src: "/aluminum-spear-top.jpg",
-          alt: "Black aluminium spear-top fence with decorative finials along a garden border",
+        name: "Flat top | Screwed",
+        aluminumSpec: {
+          image: "/alum-fence-07.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Premium / XD", size: "4 × 6; 4 × 8", config: "3 rail / standard bottom" },
+            { grade: "Premium / XD", size: "4.5 × 6; 4.5 × 8", config: "3 rail / flush bottom" },
+            { grade: "Select / XD", size: "4 × 6; 6 × 6", config: "2 rail flush / 3 rail standard" },
+            { grade: "Standard / XD", size: "4 × 6; 4.5 × 6; 5 × 6; 6 × 6", config: "See selection notes" },
+          ],
+          railProfile: {
+            lines: [
+              "Rail: Premium / Select 1 1/4 × 1 1/4 in; Standard 1 × 1 1/8 in",
+              "Picket: Premium / Select 3/4 in; Standard 5/8 in",
+              "Post: Premium 2.5 in; Select / Standard 2 in",
+            ],
+            profiles: [
+              { image: "/alum-rail-standard.png", label: "Standard" },
+              { image: "/alum-rail-standard-xd.png", label: "Standard XD" },
+              { image: "/alum-rail-select-xd.png", label: "Select XD" },
+              { image: "/alum-rail-premium-xd.png", label: "Premium XD" },
+            ],
+          },
+          postCaps: {
+            postSize: "2 or 2.5 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: {
+            note: "Puppy panel: Standard 4 × 6, 4 rail.",
+            items: [
+              { name: "Scrolls", image: "/alum-orn-scrolls.png" },
+              { name: "Circles", image: "/alum-orn-circles.png" },
+              { name: "Puppy panel", image: "/alum-orn-puppy.png" },
+            ],
+          },
+          selectionNotes:
+            "8 ft widths: Premium only. Configurations vary by height — Standard: 4 ft (2 or 3 rails, double or puppy); 4.5 ft (standard or flush bottom); 5 or 6 ft (standard bottom). Confirm scroll / circle fit.",
         },
-        specs: ["Spear-top pickets", "Decorative finials", "Powder-coated"],
       },
     ],
     finishes: {
