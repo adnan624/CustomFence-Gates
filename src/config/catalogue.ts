@@ -853,6 +853,156 @@ export const CATALOGUE: CatalogueCategory[] = [
         },
       },
       {
+        name: "Flat top / flush bottom | Screwless",
+        aluminumSpec: {
+          image: "/alum-fence-02.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Premium", size: "4 × 6", config: "2 rail / flush bottom" },
+            { grade: "Select", size: "4 × 6", config: "2 rail / flush bottom" },
+            { grade: "Standard", size: "4 × 6", config: "2 rail / flush bottom" },
+          ],
+          railProfile: {
+            lines: [
+              "Rail: Premium 1 3/16 × 1 1/2 in; Select / Standard 1 × 1 in",
+              "Picket: Premium / Select 3/4 in; Standard 5/8 in",
+              "Post: Premium 2.5 in; Select / Standard 2 in",
+            ],
+            profiles: [
+              { image: "/alum-rail-std.png", label: "Standard / Select" },
+              { image: "/alum-rail-premium.png", label: "Premium" },
+            ],
+          },
+          postCaps: {
+            postSize: "2 or 2.5 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: {
+            note: "Standard 4 × 6 panel only.",
+            items: [{ name: "Puppy kit", image: "/alum-orn-puppy.png" }],
+          },
+          selectionNotes: "Black only.",
+        },
+      },
+      {
+        name: "Spear top | Screwless",
+        aluminumSpec: {
+          image: "/alum-fence-03.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Standard", size: "4 × 6; 5 × 6", config: "3 rail / standard bottom" },
+            { grade: "Standard", size: "6 × 6", config: "4 rail / standard bottom" },
+            { grade: "Premium", size: "5 × 8; 6 × 8", config: "3 rail / standard bottom" },
+          ],
+          railProfile: {
+            lines: [
+              "Rail: Standard 1 × 1 in; Premium 1 3/16 × 1 1/2 in",
+              "Picket: Standard 5/8 in; Premium 3/4 in",
+              "Post: Standard 2 in; Premium 2.5 in",
+            ],
+            profiles: [
+              { image: "/alum-rail-std.png", label: "Standard / Select" },
+              { image: "/alum-rail-premium.png", label: "Premium" },
+            ],
+          },
+          postCaps: {
+            postSize: "2 or 2.5 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: {
+            note: "Standard 4 / 5 ft panels; confirm fit.",
+            items: [{ name: "Puppy kit", image: "/alum-orn-puppy.png" }],
+          },
+          selectionNotes: "8 ft widths: Premium only.",
+        },
+      },
+      {
+        name: "Flat top / double picket | Screwless",
+        aluminumSpec: {
+          image: "/alum-fence-04.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Standard", size: "4 × 6", config: "3 rail / double picket" },
+          ],
+          railProfile: {
+            lines: ["Rail: 1 × 1 in", "Picket: 5/8 in", "Post: 2 in"],
+            profiles: [{ image: "/alum-rail-std.png", label: "Standard / Select" }],
+          },
+          postCaps: {
+            postSize: "2 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: { note: "No separate add-on confirmed.", items: [] },
+          selectionNotes: "Black only; 4 ft height.",
+        },
+      },
+      {
+        name: "Flat top / puppy picket | Screwless",
+        aluminumSpec: {
+          image: "/alum-fence-05.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Standard", size: "4 × 6; 5 × 6", config: "4 rail / puppy picket" },
+          ],
+          railProfile: {
+            lines: ["Rail: 1 × 1 in", "Picket: 5/8 in", "Post: 2 in"],
+            profiles: [{ image: "/alum-rail-std.png", label: "Standard / Select" }],
+          },
+          postCaps: {
+            postSize: "2 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: {
+            note: "Integrated into fence panel; not an add-on.",
+            items: [{ name: "Built-in puppy", image: "/alum-orn-puppy.png" }],
+          },
+          selectionNotes: "Black only; 6 ft panel width.",
+        },
+      },
+      {
+        name: "Aluminum ranch rail | Screwed",
+        aluminumSpec: {
+          image: "/alum-fence-06.png",
+          colorPalette: [
+            { name: "Black", hex: "#1f1e1d" },
+            { name: "Bronze", hex: "#4b3b2a" },
+            { name: "White", hex: "#f1efe9" },
+          ],
+          panelSizes: [
+            { grade: "Standard", size: "3, 4, 5 × 8", config: "2, 3 or 4 rail; pairing unverified" },
+          ],
+          railProfile: {
+            lines: ["Post: 4 in", "Rail: dimensions not published"],
+          },
+          postCaps: {
+            postSize: "4 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+            ],
+          },
+          ornaments: { note: "No picket ornaments applicable.", items: [] },
+          selectionNotes:
+            "Colour, height and rail-count combinations vary; confirm the exact combination and stock. No solar cap for 4 in posts.",
+        },
+      },
+      {
         name: "Flat top | Screwed",
         aluminumSpec: {
           image: "/alum-fence-07.png",
@@ -894,6 +1044,76 @@ export const CATALOGUE: CatalogueCategory[] = [
           },
           selectionNotes:
             "8 ft widths: Premium only. Configurations vary by height — Standard: 4 ft (2 or 3 rails, double or puppy); 4.5 ft (standard or flush bottom); 5 or 6 ft (standard bottom). Confirm scroll / circle fit.",
+        },
+      },
+      {
+        name: "Spear top | Screwed",
+        aluminumSpec: {
+          image: "/alum-fence-08.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Standard / XD", size: "4 × 6; 5 × 6", config: "3 rail / standard bottom" },
+          ],
+          railProfile: {
+            lines: ["Rail: 1 × 1 1/8 in", "Picket: 5/8 in", "Post: 2 in"],
+            profiles: [
+              { image: "/alum-rail-standard.png", label: "Standard" },
+              { image: "/alum-rail-standard-xd.png", label: "Standard XD" },
+            ],
+          },
+          postCaps: {
+            postSize: "2 in",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: {
+            note: "Confirm ornament fit before ordering.",
+            items: [
+              { name: "Scrolls", image: "/alum-orn-scrolls.png" },
+              { name: "Circles", image: "/alum-orn-circles.png" },
+            ],
+          },
+          selectionNotes:
+            "Puppy option advertised; no matching panel SKU verified. Not offered here. XD gates have a U-frame bottom rail.",
+        },
+      },
+      {
+        name: "Flat top / alternating spear | Screwed",
+        aluminumSpec: {
+          image: "/alum-fence-09.png",
+          colorPalette: [{ name: "Black", hex: "#1f1e1d" }],
+          panelSizes: [
+            { grade: "Standard / Standard XD", size: "4 × 6; 5 × 6", config: "3 rail / standard bottom" },
+            { grade: "Standard / Standard XD", size: "4.5 × 6", config: "3 rail / flush bottom" },
+          ],
+          railProfile: {
+            lines: [
+              "Rail: 1 × 1 1/8 in",
+              "Picket: 5/8 in",
+              "Post: 2 × 2 in (70 in for 4 ft; 82 in for 4.5 & 5 ft)",
+            ],
+            profiles: [
+              { image: "/alum-rail-standard.png", label: "Standard" },
+              { image: "/alum-rail-standard-xd.png", label: "Standard XD" },
+            ],
+          },
+          postCaps: {
+            postSize: "2 × 2 in posts",
+            caps: [
+              { name: "Flat", image: "/alum-cap-flat.png" },
+              { name: "Ball", image: "/alum-cap-ball.png" },
+              { name: "Solar", image: "/alum-cap-solar.png" },
+            ],
+          },
+          ornaments: {
+            note: "5/8 in butterfly scrolls; confirm fit before ordering.",
+            items: [{ name: "Scrolls", image: "/alum-orn-scrolls.png" }],
+          },
+          selectionNotes:
+            "Black panels listed in both grades. Matching walk gates: 4 or 5 ft wide, straight or arched. Circle kit and puppy picket require compatibility confirmation; other sizes or colours require special confirmation.",
         },
       },
     ],
