@@ -493,8 +493,12 @@ function buildBookPages(): { pages: ReactNode[]; chapters: string[] } {
                           <span className="text-[9px] font-semibold text-[var(--color-ink)]">
                             {pz.grade}
                           </span>
-                          <span className="text-[9px] font-bold text-[var(--color-ink)]">
-                            {pz.size}
+                          <span className="shrink-0 text-right text-[9px] font-bold text-[var(--color-ink)]">
+                            {pz.size.split(";").map((s) => (
+                              <span key={s} className="block whitespace-nowrap">
+                                {s.trim()}
+                              </span>
+                            ))}
                           </span>
                         </dt>
                         <dd className="text-[7px] text-[var(--color-muted)]">{pz.config}</dd>
