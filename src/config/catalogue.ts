@@ -54,6 +54,41 @@ export type AluminumSpec = {
   selectionNotes: string;
 };
 
+/**
+ * Full-page spec sheet for a chain-link style. Mirrors the PDF's two-column
+ * grid: left = image + framework + an extra note block; right = colour
+ * palette, spec table, post-cap fittings and selection notes.
+ */
+export type ChainLinkSpec = {
+  tagline: string;
+  image: string;
+  imageCaption: string;
+  paletteLabel: string;
+  colorPalette: { name: string; hex: string }[];
+  specsLabel: string;
+  specs: { label: string; value: string }[];
+  framework: string[];
+  frameworkNote?: string;
+  fittings: { name: string; image: string }[];
+  extraLabel: string;
+  extraText: string;
+  selectionNotes: string;
+};
+
+/** Full-page mesh-size / wire-gauge comparison (two labelled image rows). */
+export type MeshCompare = {
+  tagline: string;
+  meshLabel: string;
+  meshes: { label: string; image: string }[];
+  meshHintLeft: string;
+  meshHintRight: string;
+  gaugeLabel: string;
+  gauges: { label: string; image: string }[];
+  gaugeHintLeft: string;
+  gaugeHintRight: string;
+  footnote: string;
+};
+
 export type CatalogueStyle = {
   name: string;
   blurb?: string;
@@ -68,6 +103,10 @@ export type CatalogueStyle = {
   profiles?: FenceProfile[];
   /** Optional full-page aluminum spec sheet. */
   aluminumSpec?: AluminumSpec;
+  /** Optional full-page chain-link spec sheet. */
+  chainLinkSpec?: ChainLinkSpec;
+  /** Optional full-page mesh-size / wire-gauge comparison. */
+  meshCompare?: MeshCompare;
 };
 
 export type CatalogueImage = { src: string; alt: string };
@@ -768,25 +807,143 @@ export const CATALOGUE: CatalogueCategory[] = [
     ],
     styles: [
       {
-        name: "Chain Link Fence",
-        blurb:
-          "The workhorse — galvanized or black-coated mesh and framework that shrug off weather for decades with almost no upkeep.",
-        image: {
-          src: "/chain-link-classic.jpg",
-          alt: "Black-coated chain-link fence line along a landscaped backyard",
+        name: "Galvanized chain link",
+        chainLinkSpec: {
+          tagline: "Classic silver steel | Open mesh",
+          image: "/chain-fence-galv.png",
+          imageCaption: "Galvanized fence design illustration",
+          paletteLabel: "Color palette",
+          colorPalette: [{ name: "Galvanized silver", hex: "#adb5b7" }],
+          specsLabel: "Available heights & mesh",
+          specs: [
+            { label: "Fence height", value: "3 ft, 42 in, 4 ft, 5 ft, 6 ft" },
+            { label: "Wire gauge", value: "9, 11, 11.5, 12.5 ga" },
+            { label: "Mesh opening", value: "1-1/4, 2, 2-1/4, 2-3/8, 2-1/2 in" },
+            { label: "Finish", value: "Zinc-coated steel" },
+          ],
+          framework: [
+            "Top rail: 1-3/8 in OD typical",
+            "Line post: 1-5/8 in OD typical (3–5 ft)",
+            "Terminal post: 1-7/8 or 2-3/8 in OD typical",
+          ],
+          frameworkNote: "6 ft and color-coated framework: confirm sizes with supplier.",
+          fittings: [
+            { name: "Dome cap", image: "/chain-fit-dome-silver.png" },
+            { name: "Loop cap", image: "/chain-fit-loop-silver.png" },
+            { name: "Rail end", image: "/chain-fit-railend-silver.png" },
+          ],
+          extraLabel: "Galvanizing options",
+          extraText:
+            "Before weaving: zinc applied to wire before mesh formation. After weaving: zinc applied to formed mesh, including cut ends.",
+          selectionNotes:
+            "Suitable for yards, pet enclosures and property boundaries. Confirm after-weaving availability and specific height / mesh / gauge combinations.",
         },
-        specs: ["9 – 11.5 gauge mesh", "Galvanized or coated framework", "Low maintenance"],
-        tag: "Best value",
       },
       {
-        name: "Chain Link Fence with Privacy Slats",
-        blurb:
-          "Woven slats drop into the mesh to add privacy and screening while keeping the fence's hard-working frame.",
-        image: {
-          src: "/chain-link-privacy-slats.jpg",
-          alt: "Black chain-link fence filled with privacy slats beside a garden bed",
+        name: "Color-coated chain link",
+        chainLinkSpec: {
+          tagline: "Vinyl-coated mesh | Coordinated steel framework",
+          image: "/chain-fence-coated.png",
+          imageCaption: "Black finish shown (design illustration)",
+          paletteLabel: "Color palette",
+          colorPalette: [
+            { name: "Midnight black", hex: "#272727" },
+            { name: "Forest green", hex: "#345947" },
+            { name: "Sierra brown", hex: "#6c4f3f" },
+          ],
+          specsLabel: "Available heights & mesh",
+          specs: [
+            { label: "Fence height", value: "3 ft, 42 in, 4 ft, 5 ft, 6 ft" },
+            { label: "Wire gauge", value: "9 or 11 ga (finished diameter)" },
+            { label: "Mesh opening", value: "1-1/4, 1-1/2, 1-3/4, 2 in" },
+            { label: "Coating", value: "Extruded PVC over zinc-coated steel wire" },
+          ],
+          framework: [
+            "Top rail: 1-3/8 in OD typical",
+            "Line post: 1-5/8 in OD typical (3–5 ft)",
+            "Terminal post: 1-7/8 or 2-3/8 in OD typical",
+          ],
+          frameworkNote: "6 ft and color-coated framework: confirm sizes with supplier.",
+          fittings: [
+            { name: "Dome cap", image: "/chain-fit-dome-black.png" },
+            { name: "Loop cap", image: "/chain-fit-loop-black.png" },
+            { name: "Rail end", image: "/chain-fit-railend-black.png" },
+          ],
+          extraLabel: "Finish & frame options",
+          extraText:
+            "Polyester-coated galvanized steel framework; matching color or galvanized frame. Bonded / fused polymer coating by special quote.",
+          selectionNotes:
+            "Finished wire gauge includes the coating. Confirm steel core gauge and color/size combinations. Green and brown hardware availability may vary.",
         },
-        specs: ["Woven privacy slats", "Added screening", "Pet & yard friendly"],
+      },
+      {
+        name: "Chain link with privacy slats",
+        chainLinkSpec: {
+          tagline: "Pre-inserted fabric or compatible add-on slats",
+          image: "/chain-fence-privacy.png",
+          imageCaption: "Brown privacy slats with black framework (illustration)",
+          paletteLabel: "Pre-inserted slat color palette",
+          colorPalette: [
+            { name: "Tan", hex: "#d1ae84" },
+            { name: "Forest green", hex: "#336750" },
+            { name: "Midnight black", hex: "#343635" },
+            { name: "Sierra brown", hex: "#7d583e" },
+            { name: "Snow white", hex: "#f4f1ea" },
+            { name: "Cape Cod gray", hex: "#c1c5c8" },
+            { name: "Redwood", hex: "#ad6f46" },
+            { name: "Sky blue", hex: "#c2d5e6" },
+          ],
+          specsLabel: "Pre-inserted fabric specifications",
+          specs: [
+            { label: "Height / roll", value: "4, 5, 6 ft / 25 ft rolls" },
+            { label: "Mesh / gauge", value: "3-1/2 x 5 in / 9 ga galvanized" },
+            { label: "Slat width", value: "2-13/16 in" },
+          ],
+          framework: [
+            "Top rail: 1-3/8 in OD typical",
+            "Line post: 1-5/8 in OD typical (3–5 ft)",
+            "Terminal post: 1-7/8 or 2-3/8 in OD typical",
+          ],
+          frameworkNote: "Privacy slats may require stronger posts and footings.",
+          fittings: [
+            { name: "Dome cap", image: "/chain-fit-dome-black.png" },
+            { name: "Loop cap", image: "/chain-fit-loop-black.png" },
+            { name: "Rail end", image: "/chain-fit-railend-black.png" },
+          ],
+          extraLabel: "Add-on privacy inserts",
+          extraText:
+            "Separate slats fit compatible 1-3/4, 2, 2-1/4 or 3-1/2 x 5 in mesh openings. Confirm insert model and compatibility.",
+          selectionNotes:
+            "Privacy varies by slat design; not a solid screen. Standard pre-inserted fabric is galvanized; color-coated options by quote. Evaluate wind loading.",
+        },
+      },
+      {
+        name: "Mesh size & wire gauge comparison",
+        meshCompare: {
+          tagline: "Compare diamond openings and wire thickness.",
+          meshLabel: "Mesh size comparison",
+          meshes: [
+            { label: "1-1/4 in", image: "/chain-mesh-1.png" },
+            { label: "1-1/2 in", image: "/chain-mesh-2.png" },
+            { label: "1-3/4 in", image: "/chain-mesh-3.png" },
+            { label: "2 in", image: "/chain-mesh-4.png" },
+            { label: "2-1/4 in", image: "/chain-mesh-5.png" },
+            { label: "2-3/8 in", image: "/chain-mesh-6.png" },
+            { label: "2-1/2 in", image: "/chain-mesh-7.png" },
+          ],
+          meshHintLeft: "Smaller openings",
+          meshHintRight: "Larger openings",
+          gaugeLabel: "Wire gauge comparison",
+          gauges: [
+            { label: "9 ga", image: "/chain-gauge-1.png" },
+            { label: "11 ga", image: "/chain-gauge-2.png" },
+            { label: "11.5 ga", image: "/chain-gauge-3.png" },
+            { label: "12.5 ga", image: "/chain-gauge-4.png" },
+          ],
+          gaugeHintLeft: "Thicker wire",
+          gaugeHintRight: "Thinner wire",
+          footnote: "Visual comparisons are illustrative, not to actual scale.",
+        },
       },
     ],
     finishes: {

@@ -521,6 +521,236 @@ function buildBookPages(): { pages: ReactNode[]; chapters: string[] } {
         return;
       }
 
+      // Chain-link spec-sheet layout: mirrors the PDF's two-column grid —
+      // left = image + framework + an extra note block; right = colour
+      // palette, spec table, post-cap fittings and selection notes.
+      if (style.chainLinkSpec) {
+        const c = style.chainLinkSpec;
+        push(
+          <div key={`${collection.slug}-style-${si}`} className="cf-page" data-density="soft">
+            <div className="relative flex h-full flex-col p-6">
+              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[var(--color-gold)]">
+                {collection.eyebrow}
+              </p>
+              <h3 className="font-[family-name:var(--font-display)] mt-1 text-base font-semibold leading-tight tracking-tight text-[var(--color-ink)]">
+                {style.name}
+              </h3>
+              <p className="text-[8px] text-[var(--color-muted)]">{c.tagline}</p>
+              <div className="mt-3 flex min-h-0 flex-1 gap-4">
+                {/* LEFT: image, framework & posts, extra note */}
+                <div className="flex w-[50%] shrink-0 flex-col gap-2.5 overflow-hidden">
+                  <div className="shrink-0">
+                    <div
+                      className="h-28 w-full"
+                      style={{
+                        backgroundImage: `url("${c.image}")`,
+                        backgroundSize: "contain",
+                        backgroundPosition: "center",
+                        backgroundRepeat: "no-repeat",
+                      }}
+                      role="img"
+                      aria-label={`${style.name} fence illustration`}
+                    />
+                    <p className="mt-0.5 text-center text-[6.5px] italic text-[var(--color-muted)]">
+                      {c.imageCaption}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      Framework &amp; posts
+                    </p>
+                    <ul className="mt-1 space-y-0.5">
+                      {c.framework.map((l) => (
+                        <li key={l} className="text-[7.5px] leading-tight text-[var(--color-ink)]">
+                          • {l}
+                        </li>
+                      ))}
+                    </ul>
+                    {c.frameworkNote ? (
+                      <p className="mt-1 text-[6.5px] italic text-[var(--color-muted)]">
+                        {c.frameworkNote}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      {c.extraLabel}
+                    </p>
+                    <p className="mt-1 text-[7.5px] leading-snug text-[var(--color-muted)]">
+                      {c.extraText}
+                    </p>
+                  </div>
+                </div>
+                {/* RIGHT: palette, spec table, fittings, selection notes */}
+                <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden">
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      {c.paletteLabel}
+                    </p>
+                    <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1.5">
+                      {c.colorPalette.map((sw) => (
+                        <div key={sw.name} className="flex flex-col items-center gap-0.5">
+                          <span
+                            className="h-6 w-8 rounded-[3px] ring-1 ring-black/15"
+                            style={{ backgroundColor: sw.hex }}
+                            aria-hidden
+                          />
+                          <span className="w-10 text-center text-[6.5px] font-medium leading-tight text-[var(--color-muted)]">
+                            {sw.name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      {c.specsLabel}
+                    </p>
+                    <dl className="mt-1">
+                      {c.specs.map((row) => (
+                        <div
+                          key={row.label}
+                          className="flex items-baseline gap-2 border-b border-[var(--color-border)] py-1"
+                        >
+                          <dt className="w-[54px] shrink-0 text-[7px] font-semibold text-[var(--color-ink)]">
+                            {row.label}
+                          </dt>
+                          <dd className="text-[7.5px] leading-snug text-[var(--color-muted)]">
+                            {row.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      Post cap &amp; fitting options
+                    </p>
+                    <div className="mt-1 flex gap-3">
+                      {c.fittings.map((f) => (
+                        <div key={f.name} className="flex flex-col items-center gap-0.5">
+                          <span
+                            className="h-8 w-11"
+                            style={{
+                              backgroundImage: `url("${f.image}")`,
+                              backgroundSize: "contain",
+                              backgroundPosition: "center bottom",
+                              backgroundRepeat: "no-repeat",
+                            }}
+                            role="img"
+                            aria-label={f.name}
+                          />
+                          <span className="text-[6.5px] text-[var(--color-muted)]">{f.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      Selection notes
+                    </p>
+                    <p className="mt-1 text-[7.5px] leading-snug text-[var(--color-muted)]">
+                      {c.selectionNotes}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {pageFooter(collection.eyebrow)}
+            </div>
+          </div>,
+          collection.eyebrow,
+        );
+        return;
+      }
+
+      // Mesh-size / wire-gauge comparison: two labelled image rows.
+      if (style.meshCompare) {
+        const m = style.meshCompare;
+        push(
+          <div key={`${collection.slug}-style-${si}`} className="cf-page" data-density="soft">
+            <div className="relative flex h-full flex-col p-6">
+              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[var(--color-gold)]">
+                {collection.eyebrow}
+              </p>
+              <h3 className="font-[family-name:var(--font-display)] mt-1 text-base font-semibold leading-tight tracking-tight text-[var(--color-ink)]">
+                {style.name}
+              </h3>
+              <p className="text-[8px] text-[var(--color-muted)]">{m.tagline}</p>
+              <div className="mt-4 flex min-h-0 flex-1 flex-col justify-center gap-6">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      {m.meshLabel}
+                    </span>
+                    <span className="h-px flex-1 bg-[var(--color-border)]" aria-hidden />
+                  </div>
+                  <div className="mt-2 flex items-end justify-between gap-1">
+                    {m.meshes.map((t) => (
+                      <div key={t.label} className="flex flex-1 flex-col items-center gap-1">
+                        <span
+                          className="h-12 w-full"
+                          style={{
+                            backgroundImage: `url("${t.image}")`,
+                            backgroundSize: "contain",
+                            backgroundPosition: "center",
+                            backgroundRepeat: "no-repeat",
+                          }}
+                          role="img"
+                          aria-label={`${t.label} mesh`}
+                        />
+                        <span className="text-[7px] font-semibold text-[var(--color-ink)]">
+                          {t.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-1 flex justify-between text-[6.5px] text-[var(--color-muted)]">
+                    <span>{m.meshHintLeft}</span>
+                    <span>{m.meshHintRight}</span>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      {m.gaugeLabel}
+                    </span>
+                    <span className="h-px flex-1 bg-[var(--color-border)]" aria-hidden />
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    {m.gauges.map((t) => (
+                      <div key={t.label} className="flex flex-1 flex-col items-center gap-1.5">
+                        <span
+                          className="h-5 w-full"
+                          style={{
+                            backgroundImage: `url("${t.image}")`,
+                            backgroundSize: "contain",
+                            backgroundPosition: "center",
+                            backgroundRepeat: "no-repeat",
+                          }}
+                          role="img"
+                          aria-label={`${t.label} wire`}
+                        />
+                        <span className="text-[7px] font-semibold text-[var(--color-ink)]">
+                          {t.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-1 flex justify-between text-[6.5px] text-[var(--color-muted)]">
+                    <span>{m.gaugeHintLeft}</span>
+                    <span>{m.gaugeHintRight}</span>
+                  </div>
+                </div>
+              </div>
+              <p className="shrink-0 text-[6.5px] italic text-[var(--color-muted)]">{m.footnote}</p>
+              {pageFooter(collection.eyebrow)}
+            </div>
+          </div>,
+          collection.eyebrow,
+        );
+        return;
+      }
+
       push(
         <div key={`${collection.slug}-style-${si}`} className="cf-page" data-density="soft">
           <div className="relative flex h-full flex-col p-7">
@@ -731,7 +961,11 @@ function buildBookPages(): { pages: ReactNode[]; chapters: string[] } {
 
     // Finishes & specifications (combined) — skipped for vinyl and aluminum,
     // whose per-style pages already show the full colour / spec details.
-    if (collection.slug !== "vinyl-fences" && collection.slug !== "aluminum-fences")
+    if (
+      collection.slug !== "vinyl-fences" &&
+      collection.slug !== "aluminum-fences" &&
+      collection.slug !== "chain-link-fences"
+    )
     push(
       <div key={`${collection.slug}-specs`} className="cf-page" data-density="soft">
         <div className="relative flex h-full flex-col p-7">
